@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rkn2hmc6m6-wq.github.io/sms-homepage/sitemap.xml
