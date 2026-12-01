@@ -31,6 +31,28 @@ a{color:#12142B;text-decoration:none}a:hover{color:#0000A0}
 .sms-scan{animation:sms-scan 5s linear infinite}
 .sms-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .sms-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,160,.22);border-color:#0000A0}
+.sms-navt{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.sms-burger{display:none}
+@media (max-width: 760px){
+.sms-burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #2F3BFF;border-radius:6px;color:#FFFFFF;cursor:pointer}
+.sms-nav{display:none !important;flex:1 1 100%;flex-direction:column;align-items:stretch !important;gap:0 !important;padding-top:8px}
+.sms-nav a{padding:14px 4px !important;border-bottom:1px solid #1C2160;box-shadow:none !important}
+.sms-nav a:last-child{margin-top:12px;text-align:center;border-bottom:0}
+.sms-navt:checked ~ .sms-nav{display:flex !important}
+.sms-navt:focus-visible ~ .sms-burger{outline:2px solid #8F9BFF;outline-offset:2px}
+}
+.sms-spec-btn{all:unset;display:block;width:100%;cursor:pointer;position:relative;box-sizing:border-box}
+.sms-spec-btn:focus-visible{outline:3px solid #6E7BFF;outline-offset:-3px}
+.sms-spec-tag{position:absolute;top:12px;right:12px;background:#0000A0;color:#fff;font:600 13px/1 'IBM Plex Mono',monospace;padding:8px 12px;border-radius:999px;box-shadow:0 0 0 1px #6E7BFF,0 0 18px rgba(80,100,255,.6)}
+.sms-spec-btn:hover .sms-spec-tag{background:#2F3BFF}
+.sms-spec{width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;box-sizing:border-box;margin:auto;padding:0;border:1px solid #2F3BFF;border-radius:12px;background:#05061F;color:#E6E8F5;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(47,59,255,.35)}
+.sms-spec::backdrop{background:rgba(3,4,20,.72)}
+.sms-spec table{width:100%;border-collapse:collapse;font-size:15px}
+.sms-spec th,.sms-spec td{padding:13px 14px;border-top:1px solid #20245A;text-align:left;vertical-align:top}
+.sms-spec thead th{color:#FFFFFF;font-size:14px;background:#0B0E3A}
+.sms-spec tbody th{color:#8F9BFF;font-weight:500;width:28%}
+.sms-spec .mono{font-family:'IBM Plex Mono',monospace;color:#FFFFFF}
+@media (max-width:640px){.sms-spec th,.sms-spec td{padding:10px 8px;font-size:13px}}
 @media (max-width: 640px){h1{font-size:40px !important}h2{font-size:28px !important}}
 @media (prefers-reduced-motion: reduce){.sms-flow,.sms-pulse,.sms-blink,.sms-scan{animation:none}.sms-card{transition:none}}
 </style>
@@ -44,7 +66,9 @@ a{color:#12142B;text-decoration:none}a:hover{color:#0000A0}
 <img src="images/logo-white.png" alt="SMS" style="height: 32px; width: auto; display: block">
 <span style="font-weight: 600; font-size: 16px; color: #FFFFFF">손마이크로시스템</span>
 </a>
-<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 15px; font-weight: 500">
+<input type="checkbox" id="sms-navt" class="sms-navt" aria-label="메뉴 열기">
+<label for="sms-navt" class="sms-burger" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+<nav aria-label="주 메뉴" class="sms-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 15px; font-weight: 500">
 <a href="index.html" style="color: #C9CEFF; padding: 12px 0">홈</a>
 <a href="about.html" style="color: #C9CEFF; padding: 12px 0">회사소개</a>
 <a href="business.html" style="color: #C9CEFF; padding: 12px 0">사업분야</a>
@@ -132,13 +156,33 @@ a{color:#12142B;text-decoration:none}a:hover{color:#0000A0}
 </article>
 
 <article class="sms-card" style="background: #FFFFFF; border: 1px solid #DADCE6; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column">
-<img src="images/tester-voice-silver.jpg" alt="휴대폰 음성(스피커·마이크) 테스터 장비 사진" style="display: block; width: 100%; height: 200px; object-fit: cover; background: #05061F">
+<button type="button" class="sms-spec-btn" popovertarget="spec-sdaq" aria-label="SDAQ-2440A 스펙 보기"><img src="images/tester-voice-silver.jpg" alt="휴대폰 음성(스피커·마이크) 테스터 장비 사진" style="display: block; width: 100%; height: 200px; object-fit: cover; background: #05061F"><span class="sms-spec-tag">SPEC +</span></button>
 <div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; justify-content: space-between; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 13px"><span style="color: #0000A0">모바일</span><span style="color: #4A4F66">[연도]</span></div>
 <h3 style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.4">휴대폰 음성(스피커·마이크) 테스터</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #4A4F66">휴대폰 음향 부품의 음성 특성 검사. 데이터 수집 장치 SDAQ-2440A</p>
+<button type="button" popovertarget="spec-sdaq" style="align-self:flex-start;margin-top:4px;min-height:44px;padding:0 16px;border:1px solid #0000A0;border-radius:999px;background:#FFFFFF;color:#0000A0;font:inherit;font-size:14px;font-weight:600;cursor:pointer">SDAQ-2440A 스펙 보기</button>
 </div>
 </article>
+<div id="spec-sdaq" popover class="sms-spec" role="dialog" aria-labelledby="spec-sdaq-h">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 24px 16px">
+<div><p style="margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#8F9BFF;letter-spacing:.08em">PRODUCT SPEC</p>
+<h3 id="spec-sdaq-h" style="margin:0;font-size:24px;font-weight:700;color:#FFFFFF">오디오 데이터 수집 장치 SDAQ-2440A</h3>
+<p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#C9CEEA">스마트폰 스피커·마이크 음성 검사에 쓰는 BNC 4포트 오디오 DAQ입니다.</p></div>
+<button popovertarget="spec-sdaq" popovertargetaction="hide" aria-label="닫기" style="flex:0 0 auto;width:44px;height:44px;border:1px solid #2F3BFF;border-radius:8px;background:transparent;color:#FFFFFF;font-size:22px;cursor:pointer">×</button>
+</div>
+<table>
+<thead><tr><th scope="col">항목</th><th scope="col">INOUT SDAQ-2440A<br><span style="font-weight:400;color:#8F9BFF">검은색 · V4.7</span></th><th scope="col">SDAQ-2440A<br><span style="font-weight:400;color:#8F9BFF">은색 · V3.8</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">샘플링 속도</th><td class="mono">1 kS/s ~ 102.4 kS/s</td><td class="mono">1 kS/s ~ 102.4 kS/s</td></tr>
+<tr><th scope="row">입력 범위</th><td class="mono">±5 V</td><td class="mono">±10 V</td></tr>
+<tr><th scope="row">입출력 단자</th><td>BNC 4포트</td><td>BNC 4포트</td></tr>
+<tr><th scope="row">교정 주기</th><td>1년</td><td>1년</td></tr>
+<tr><th scope="row">워밍업</th><td>15분</td><td>15분</td></tr>
+<tr><th scope="row">용도</th><td colspan="2">휴대폰 음성(스피커·마이크) 검사, 오디오 신호 측정</td></tr>
+</tbody></table>
+<p style="margin:0;padding:16px 24px 22px;font-size:13px;color:#8C93C0">제품 관리 라벨 기준. 세부 사양은 문의해 주세요. <a href="contact.html" style="color:#B8C2FF">개발 문의 →</a></p>
+</div>
 </div>
 </section>
 

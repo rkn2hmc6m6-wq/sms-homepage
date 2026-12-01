@@ -31,6 +31,16 @@ a{color:#12142B;text-decoration:none}a:hover{color:#0000A0}
 .sms-scan{animation:sms-scan 5s linear infinite}
 .sms-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .sms-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,160,.22);border-color:#0000A0}
+.sms-navt{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.sms-burger{display:none}
+@media (max-width: 760px){
+.sms-burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #2F3BFF;border-radius:6px;color:#FFFFFF;cursor:pointer}
+.sms-nav{display:none !important;flex:1 1 100%;flex-direction:column;align-items:stretch !important;gap:0 !important;padding-top:8px}
+.sms-nav a{padding:14px 4px !important;border-bottom:1px solid #1C2160;box-shadow:none !important}
+.sms-nav a:last-child{margin-top:12px;text-align:center;border-bottom:0}
+.sms-navt:checked ~ .sms-nav{display:flex !important}
+.sms-navt:focus-visible ~ .sms-burger{outline:2px solid #8F9BFF;outline-offset:2px}
+}
 @media (max-width: 640px){h1{font-size:40px !important}h2{font-size:28px !important}}
 @media (prefers-reduced-motion: reduce){.sms-flow,.sms-pulse,.sms-blink,.sms-scan{animation:none}.sms-card{transition:none}}
 </style>
@@ -44,7 +54,9 @@ a{color:#12142B;text-decoration:none}a:hover{color:#0000A0}
 <img src="images/logo-white.png" alt="SMS" style="height: 32px; width: auto; display: block">
 <span style="font-weight: 600; font-size: 16px; color: #FFFFFF">손마이크로시스템</span>
 </a>
-<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 15px; font-weight: 500">
+<input type="checkbox" id="sms-navt" class="sms-navt" aria-label="메뉴 열기">
+<label for="sms-navt" class="sms-burger" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+<nav aria-label="주 메뉴" class="sms-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 15px; font-weight: 500">
 <a href="index.html" style="color: #C9CEFF; padding: 12px 0">홈</a>
 <a href="about.html" style="color: #C9CEFF; padding: 12px 0">회사소개</a>
 <a href="business.html" style="color: #C9CEFF; padding: 12px 0">사업분야</a>

@@ -31,10 +31,31 @@ a{color:#12142B;text-decoration:none}a:hover{color:#0000A0}
 .sms-scan{animation:sms-scan 5s linear infinite}
 .sms-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
 .sms-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,160,.22);border-color:#0000A0}
+.sms-navt{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.sms-burger{display:none}
+@media (max-width: 760px){
+.sms-burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #2F3BFF;border-radius:6px;color:#FFFFFF;cursor:pointer}
+.sms-nav{display:none !important;flex:1 1 100%;flex-direction:column;align-items:stretch !important;gap:0 !important;padding-top:8px}
+.sms-nav a{padding:14px 4px !important;border-bottom:1px solid #1C2160;box-shadow:none !important}
+.sms-nav a:last-child{margin-top:12px;text-align:center;border-bottom:0}
+.sms-navt:checked ~ .sms-nav{display:flex !important}
+.sms-navt:focus-visible ~ .sms-burger{outline:2px solid #8F9BFF;outline-offset:2px}
+}
+.sms-spec-btn{all:unset;display:block;width:100%;cursor:pointer;position:relative;box-sizing:border-box}
+.sms-spec-btn:focus-visible{outline:3px solid #6E7BFF;outline-offset:-3px}
+.sms-spec-tag{position:absolute;top:12px;right:12px;background:#0000A0;color:#fff;font:600 13px/1 'IBM Plex Mono',monospace;padding:8px 12px;border-radius:999px;box-shadow:0 0 0 1px #6E7BFF,0 0 18px rgba(80,100,255,.6)}
+.sms-spec-btn:hover .sms-spec-tag{background:#2F3BFF}
+.sms-spec{width:min(720px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;box-sizing:border-box;margin:auto;padding:0;border:1px solid #2F3BFF;border-radius:12px;background:#05061F;color:#E6E8F5;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 40px rgba(47,59,255,.35)}
+.sms-spec::backdrop{background:rgba(3,4,20,.72)}
+.sms-spec table{width:100%;border-collapse:collapse;font-size:15px}
+.sms-spec th,.sms-spec td{padding:13px 14px;border-top:1px solid #20245A;text-align:left;vertical-align:top}
+.sms-spec thead th{color:#FFFFFF;font-size:14px;background:#0B0E3A}
+.sms-spec tbody th{color:#8F9BFF;font-weight:500;width:28%}
+.sms-spec .mono{font-family:'IBM Plex Mono',monospace;color:#FFFFFF}
+@media (max-width:640px){.sms-spec th,.sms-spec td{padding:10px 8px;font-size:13px}}
 @media (max-width: 640px){h1{font-size:40px !important}h2{font-size:28px !important}}
 @media (prefers-reduced-motion: reduce){.sms-flow,.sms-pulse,.sms-blink,.sms-scan{animation:none}.sms-card{transition:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SMS손마이크로시스템","alternateName":"SonMicroSystem","url":"https://rkn2hmc6m6-wq.github.io/sms-homepage/","logo":"https://rkn2hmc6m6-wq.github.io/sms-homepage/images/logo-blue.png","foundingDate":"1998-12-01","founder":"손내근","email":"info@c-sms.co.kr","telephone":"+82-31-373-6039","faxNumber":"+82-31-373-9039","address":{"@type":"PostalAddress","streetAddress":"진위면 진위2산단로 140, 더퍼스트타워 평택 4층","addressLocality":"평택시","addressRegion":"경기도","postalCode":"17713","addressCountry":"KR"}}</script>
 </head>
 <body>
 <div style="font-family: 'IBM Plex Sans KR', sans-serif; color: #12142B; background: #F3F4FB; width: 100%">
@@ -45,7 +66,9 @@ a{color:#12142B;text-decoration:none}a:hover{color:#0000A0}
 <img src="images/logo-white.png" alt="SMS" style="height: 32px; width: auto; display: block">
 <span style="font-weight: 600; font-size: 16px; color: #FFFFFF">손마이크로시스템</span>
 </a>
-<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 15px; font-weight: 500">
+<input type="checkbox" id="sms-navt" class="sms-navt" aria-label="메뉴 열기">
+<label for="sms-navt" class="sms-burger" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></label>
+<nav aria-label="주 메뉴" class="sms-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; font-size: 15px; font-weight: 500">
 <a href="index.html" aria-current="page" style="color: #FFFFFF; font-weight: 700; padding: 12px 0; box-shadow: inset 0 -2px 0 #8F9BFF">홈</a>
 <a href="about.html" style="color: #C9CEFF; padding: 12px 0">회사소개</a>
 <a href="business.html" style="color: #C9CEFF; padding: 12px 0">사업분야</a>
@@ -111,7 +134,48 @@ a{color:#12142B;text-decoration:none}a:hover{color:#0000A0}
 <div style="border-left: 1px solid #2F3BFF; padding: 12px 24px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 500; color: #FFFFFF; text-shadow: 0 0 24px rgba(80,96,255,.8)">1998</div><div style="font-size: 15px; color: #B8C2FF; margin-top: 6px">회사 설립</div></div>
 <div style="border-left: 1px solid #2F3BFF; padding: 12px 24px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 500; color: #FFFFFF; text-shadow: 0 0 24px rgba(80,96,255,.8)">2013</div><div style="font-size: 15px; color: #B8C2FF; margin-top: 6px">삼성전자 협력사 등록</div></div>
 <div style="border-left: 1px solid #2F3BFF; padding: 12px 24px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 500; color: #FFFFFF; text-shadow: 0 0 24px rgba(80,96,255,.8)">2018</div><div style="font-size: 15px; color: #B8C2FF; margin-top: 6px">중소벤처기업부 수상</div></div>
-<div style="border-left: 1px solid #2F3BFF; padding: 12px 24px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 500; color: #FFFFFF; text-shadow: 0 0 24px rgba(80,96,255,.8)">[00+]</div><div style="font-size: 15px; color: #B8C2FF; margin-top: 6px">[자료 필요 · 누적 개발 장비 수]</div></div>
+<div style="border-left: 1px solid #2F3BFF; padding: 12px 24px"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 500; color: #FFFFFF; text-shadow: 0 0 24px rgba(80,96,255,.8)">4</div><div style="font-size: 15px; color: #B8C2FF; margin-top: 6px">개발 사업분야</div></div>
+</div>
+</section>
+
+<section aria-labelledby="show-h" style="background: #05061F; color: #FFFFFF; border-top: 1px solid #1C2160">
+<div style="max-width: 1200px; margin: 0 auto; padding: 88px 32px 96px">
+<p style="margin: 0 0 12px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #8F9BFF; letter-spacing: 0.08em">PRODUCTS</p>
+<h2 id="show-h" style="margin: 0 0 40px; font-size: 38px; font-weight: 700; color: #FFFFFF">직접 설계하고 만든 장비</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<figure class="sms-card" style="margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid #2F3BFF; background: #E9EAF0">
+<button type="button" class="sms-spec-btn" popovertarget="spec-sdaq" aria-label="SDAQ-2440A 스펙 보기"><img src="images/tester-voice-black.jpg" alt="스마트폰 음성 검사용 데이터 수집 장치 SDAQ-2440A" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<figcaption style="padding: 14px 18px; background: #05061F; color: #FFFFFF; font-size: 15px; font-weight: 600">음성 검사 데이터 수집 장치 · SDAQ-2440A <span style="color:#8F9BFF;font-weight:500">· 스펙 보기</span></figcaption>
+<span class="sms-spec-tag">SPEC +</span></button>
+</figure>
+<div id="spec-sdaq" popover class="sms-spec" role="dialog" aria-labelledby="spec-sdaq-h">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 24px 16px">
+<div><p style="margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:#8F9BFF;letter-spacing:.08em">PRODUCT SPEC</p>
+<h3 id="spec-sdaq-h" style="margin:0;font-size:24px;font-weight:700;color:#FFFFFF">오디오 데이터 수집 장치 SDAQ-2440A</h3>
+<p style="margin:8px 0 0;font-size:15px;line-height:1.6;color:#C9CEEA">스마트폰 스피커·마이크 음성 검사에 쓰는 BNC 4포트 오디오 DAQ입니다.</p></div>
+<button popovertarget="spec-sdaq" popovertargetaction="hide" aria-label="닫기" style="flex:0 0 auto;width:44px;height:44px;border:1px solid #2F3BFF;border-radius:8px;background:transparent;color:#FFFFFF;font-size:22px;cursor:pointer">×</button>
+</div>
+<table>
+<thead><tr><th scope="col">항목</th><th scope="col">INOUT SDAQ-2440A<br><span style="font-weight:400;color:#8F9BFF">검은색 · V4.7</span></th><th scope="col">SDAQ-2440A<br><span style="font-weight:400;color:#8F9BFF">은색 · V3.8</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">샘플링 속도</th><td class="mono">1 kS/s ~ 102.4 kS/s</td><td class="mono">1 kS/s ~ 102.4 kS/s</td></tr>
+<tr><th scope="row">입력 범위</th><td class="mono">±5 V</td><td class="mono">±10 V</td></tr>
+<tr><th scope="row">입출력 단자</th><td>BNC 4포트</td><td>BNC 4포트</td></tr>
+<tr><th scope="row">교정 주기</th><td>1년</td><td>1년</td></tr>
+<tr><th scope="row">워밍업</th><td>15분</td><td>15분</td></tr>
+<tr><th scope="row">용도</th><td colspan="2">휴대폰 음성(스피커·마이크) 검사, 오디오 신호 측정</td></tr>
+</tbody></table>
+<p style="margin:0;padding:16px 24px 22px;font-size:13px;color:#8C93C0">제품 관리 라벨 기준. 세부 사양은 문의해 주세요. <a href="contact.html" style="color:#B8C2FF">개발 문의 →</a></p>
+</div>
+<figure class="sms-card" style="margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid #2F3BFF; background: #05061F">
+<img src="images/optical-vision.jpg" alt="카메라와 링 조명으로 PCB 패턴을 검사하는 광학 비전 검사 장비" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<figcaption style="padding: 14px 18px; background: #05061F; color: #FFFFFF; font-size: 15px; font-weight: 600">광학 비전 검사 장비</figcaption>
+</figure>
+<figure class="sms-card" style="margin: 0; border-radius: 10px; overflow: hidden; border: 1px solid #2F3BFF; background: #FFFFFF">
+<img src="images/pcb-artwork.jpg" alt="다층 PCB 아트웍 확대 이미지" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain">
+<figcaption style="padding: 14px 18px; background: #05061F; color: #FFFFFF; font-size: 15px; font-weight: 600">PCB 아트웍 · 다층·임피던스 제어</figcaption>
+</figure>
+</div>
 </div>
 </section>
 
@@ -124,22 +188,22 @@ a{color:#12142B;text-decoration:none}a:hover{color:#0000A0}
 <a href="business.html" style="color: #0000A0; font-weight: 600; font-size: 15px; padding: 12px 0">사업분야 전체 보기 →</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
-<a href="business.html" style="flex: 1 1 260px; min-width: 0; background: #FFFFFF; border: 1px solid #DADCE6; border-radius: 10px; padding: 32px 28px; display: block; box-shadow: 0 10px 30px rgba(0,0,160,.06)" class="sms-card">
+<a href="business.html" style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DADCE6; border-radius: 10px; padding: 32px 28px; display: block; box-shadow: 0 10px 30px rgba(0,0,160,.06)" class="sms-card">
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 500; color: transparent; -webkit-text-stroke: 1.5px #0000A0; margin-bottom: 20px; line-height: 1">01</div>
 <h3 style="margin: 0 0 14px; font-size: 21px; font-weight: 600">검사·계측 장비</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4F66">스마트폰 스피커·마이크 검사기, 반도체 레귤레이터 테스터 등 생산 라인용 자동 검사 장비</p>
 </a>
-<a href="business.html" style="flex: 1 1 260px; min-width: 0; background: #FFFFFF; border: 1px solid #DADCE6; border-radius: 10px; padding: 32px 28px; display: block; box-shadow: 0 10px 30px rgba(0,0,160,.06)" class="sms-card">
+<a href="business.html" style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DADCE6; border-radius: 10px; padding: 32px 28px; display: block; box-shadow: 0 10px 30px rgba(0,0,160,.06)" class="sms-card">
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 500; color: transparent; -webkit-text-stroke: 1.5px #0000A0; margin-bottom: 20px; line-height: 1">02</div>
 <h3 style="margin: 0 0 14px; font-size: 21px; font-weight: 600">보드·PCB 설계</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4F66">다층 기판, 임피던스 제어 기판, 제어 보드의 회로 설계와 아트웍</p>
 </a>
-<a href="business.html" style="flex: 1 1 260px; min-width: 0; background: #FFFFFF; border: 1px solid #DADCE6; border-radius: 10px; padding: 32px 28px; display: block; box-shadow: 0 10px 30px rgba(0,0,160,.06)" class="sms-card">
+<a href="business.html" style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DADCE6; border-radius: 10px; padding: 32px 28px; display: block; box-shadow: 0 10px 30px rgba(0,0,160,.06)" class="sms-card">
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 500; color: transparent; -webkit-text-stroke: 1.5px #0000A0; margin-bottom: 20px; line-height: 1">03</div>
 <h3 style="margin: 0 0 14px; font-size: 21px; font-weight: 600">광학·비전 검사</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4F66">표면, PCB 패턴, SMT 부품을 보는 비전 시스템 기반 검사</p>
 </a>
-<a href="business.html" style="flex: 1 1 260px; min-width: 0; background: #FFFFFF; border: 1px solid #DADCE6; border-radius: 10px; padding: 32px 28px; display: block; box-shadow: 0 10px 30px rgba(0,0,160,.06)" class="sms-card">
+<a href="business.html" style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DADCE6; border-radius: 10px; padding: 32px 28px; display: block; box-shadow: 0 10px 30px rgba(0,0,160,.06)" class="sms-card">
 <div style="font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 500; color: transparent; -webkit-text-stroke: 1.5px #0000A0; margin-bottom: 20px; line-height: 1">04</div>
 <h3 style="margin: 0 0 14px; font-size: 21px; font-weight: 600">OLED·LED·LD 측정기</h3>
 <p style="margin: 0; font-size: 15px; line-height: 1.7; color: #4A4F66">OLED 셀, LED/LD 칩·패키지의 전기·광학 특성 측정 장비</p>
@@ -166,9 +230,9 @@ a{color:#12142B;text-decoration:none}a:hover{color:#0000A0}
 <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #C9CEEA">정밀 제어와 신호 처리 기술을 바탕으로, 고객의 검사 사양에 맞춘 장비를 직접 설계합니다.</p>
 </div>
 <div style="flex: 2 1 560px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px">
-<div class="sms-card" style="flex: 1 1 200px; background: rgba(0,0,160,.28); border: 1px solid #2F3BFF; border-radius: 8px; padding: 32px 26px; box-shadow: inset 0 1px 0 rgba(201,206,255,.15)"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; color: #FFFFFF; margin-bottom: 12px; text-shadow: 0 0 20px rgba(143,155,255,.9)">PWM</div><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CEEA">전력·구동 제어</p></div>
-<div class="sms-card" style="flex: 1 1 200px; background: rgba(0,0,160,.28); border: 1px solid #2F3BFF; border-radius: 8px; padding: 32px 26px; box-shadow: inset 0 1px 0 rgba(201,206,255,.15)"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; color: #FFFFFF; margin-bottom: 12px; text-shadow: 0 0 20px rgba(143,155,255,.9)">PID</div><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CEEA">정밀 피드백 제어</p></div>
-<div class="sms-card" style="flex: 1 1 200px; background: rgba(0,0,160,.28); border: 1px solid #2F3BFF; border-radius: 8px; padding: 32px 26px; box-shadow: inset 0 1px 0 rgba(201,206,255,.15)"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; color: #FFFFFF; margin-bottom: 12px; text-shadow: 0 0 20px rgba(143,155,255,.9)">VOICE</div><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CEEA">음성 신호 제어·분석</p></div>
+<div class="sms-card" style="flex: 1 1 150px; box-sizing: border-box; background: rgba(0,0,160,.28); border: 1px solid #2F3BFF; border-radius: 8px; padding: 32px 26px; box-shadow: inset 0 1px 0 rgba(201,206,255,.15)"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; color: #FFFFFF; margin-bottom: 12px; text-shadow: 0 0 20px rgba(143,155,255,.9)">PWM</div><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CEEA">전력·구동 제어</p></div>
+<div class="sms-card" style="flex: 1 1 150px; box-sizing: border-box; background: rgba(0,0,160,.28); border: 1px solid #2F3BFF; border-radius: 8px; padding: 32px 26px; box-shadow: inset 0 1px 0 rgba(201,206,255,.15)"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; color: #FFFFFF; margin-bottom: 12px; text-shadow: 0 0 20px rgba(143,155,255,.9)">PID</div><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CEEA">정밀 피드백 제어</p></div>
+<div class="sms-card" style="flex: 1 1 150px; box-sizing: border-box; background: rgba(0,0,160,.28); border: 1px solid #2F3BFF; border-radius: 8px; padding: 32px 26px; box-shadow: inset 0 1px 0 rgba(201,206,255,.15)"><div style="font-family: 'IBM Plex Mono', monospace; font-size: 34px; color: #FFFFFF; margin-bottom: 12px; text-shadow: 0 0 20px rgba(143,155,255,.9)">VOICE</div><p style="margin: 0; font-size: 15px; line-height: 1.65; color: #C9CEEA">음성 신호 제어·분석</p></div>
 </div>
 </div>
 </section>
@@ -183,24 +247,38 @@ a{color:#12142B;text-decoration:none}a:hover{color:#0000A0}
 </div>
 <div style="border-top: 2px solid #0000A0">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #DADCE6">
-<span style="flex: 0 0 72px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #0000A0">[연도]</span>
-<span style="flex: 1 1 360px; font-size: 19px; font-weight: 600">[자료 필요 · 최근 개발실적]</span>
-<span style="flex: 0 1 260px; font-size: 15px; color: #4A4F66">[분야]</span>
+<span style="flex: 0 0 48px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #0000A0">01</span>
+<span style="flex: 1 1 360px; font-size: 19px; font-weight: 600">휴대폰 음성(스피커·마이크) 테스터</span>
+<span style="flex: 0 1 200px; font-size: 15px; color: #4A4F66">모바일</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #DADCE6">
-<span style="flex: 0 0 72px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #4A4F66">[연도]</span>
-<span style="flex: 1 1 360px; font-size: 19px; font-weight: 600">스마트폰 스피커·마이크 검사기</span>
-<span style="flex: 0 1 260px; font-size: 15px; color: #4A4F66">모바일</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #DADCE6">
-<span style="flex: 0 0 72px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #4A4F66">[연도]</span>
+<span style="flex: 0 0 48px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #0000A0">02</span>
 <span style="flex: 1 1 360px; font-size: 19px; font-weight: 600">LED / OLED 테스터</span>
-<span style="flex: 0 1 260px; font-size: 15px; color: #4A4F66">디스플레이</span>
+<span style="flex: 0 1 200px; font-size: 15px; color: #4A4F66">디스플레이</span>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #DADCE6">
-<span style="flex: 0 0 72px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #4A4F66">[연도]</span>
+<span style="flex: 0 0 48px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #0000A0">03</span>
 <span style="flex: 1 1 360px; font-size: 19px; font-weight: 600">반도체 레귤레이터 테스터</span>
-<span style="flex: 0 1 260px; font-size: 15px; color: #4A4F66">반도체</span>
+<span style="flex: 0 1 200px; font-size: 15px; color: #4A4F66">반도체</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid #DADCE6">
+<span style="flex: 0 0 48px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #0000A0">04</span>
+<span style="flex: 1 1 360px; font-size: 19px; font-weight: 600">광 픽업(Optical Pick-up) 테스터</span>
+<span style="flex: 0 1 200px; font-size: 15px; color: #4A4F66">광학</span>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="cl-h" style="background: #FFFFFF; border-top: 1px solid #DADCE6; border-bottom: 1px solid #DADCE6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px 48px">
+<div style="flex: 1 1 280px; min-width: 0">
+<p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #0000A0; letter-spacing: 0.08em">CLIENTS</p>
+<h2 id="cl-h" style="margin: 0 0 8px; font-size: 26px; font-weight: 700">함께한 고객사</h2>
+<p style="margin: 0; font-size: 15px; color: #4A4F66">2013년 삼성전자 협력사 등록</p>
+</div>
+<div style="flex: 2 1 480px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 200px; height: 96px; border: 1px solid #DADCE6; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 14px; box-sizing: border-box"><img src="images/client-samsung.png" alt="삼성전자" style="max-height: 64px; max-width: 100%; object-fit: contain"></div>
+<div style="flex: 1 1 200px; height: 96px; border: 1px solid #DADCE6; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 14px; box-sizing: border-box"><img src="images/client-tse.png" alt="TSE" style="max-height: 52px; max-width: 100%; object-fit: contain"></div>
 </div>
 </div>
 </section>
